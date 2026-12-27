@@ -4,10 +4,24 @@ Herramienta portátil de un solo ejecutable en **Rust** para diagnosticar, optim
 
 ---
 
+## Descarga directa (última versión)
+
+Los ejecutables publicados en Releases se compilan **sin API keys incrustadas** por seguridad.
+
+| Archivo | Para qué sirve | Descarga |
+| --- | --- | --- |
+| **Paquete completo (`ema-windows-bundle.zip`)** | Incluye `ema-win10-11.exe`, `ema-win7.exe` y `LEEME.txt` | [Descargar ema-windows-bundle.zip](https://github.com/JhonnyRamos04/ema-optimizer/releases/latest/download/ema-windows-bundle.zip) |
+| **Windows 10 / 11 (`ema-win10-11.exe`)** | Ejecutable individual (32 y 64 bits) | [Descargar ema-win10-11.exe](https://github.com/JhonnyRamos04/ema-optimizer/releases/latest/download/ema-win10-11.exe) |
+| **Windows 7 SP1 (`ema-win7.exe`)** | Ejecutable individual (32 y 64 bits) | [Descargar ema-win7.exe](https://github.com/JhonnyRamos04/ema-optimizer/releases/latest/download/ema-win7.exe) |
+
+Ver todas las versiones en [GitHub Releases](https://github.com/JhonnyRamos04/ema-optimizer/releases).
+
+---
+
 ## Inicio rápido
 
-1. Descarga la última versión desde [GitHub Releases](https://github.com/JhonnyRamos04/ema-optimizer/releases) o compila desde el código fuente.
-2. Ejecuta `ema-win10-11.exe` (Windows 10/11) o `ema-win7.exe` (Windows 7 SP1) con **clic derecho → Ejecutar como administrador**.
+1. Descarga `ema-windows-bundle.zip` (o el `.exe` correspondiente a tu Windows) y descomprímelo en una carpeta o pendrive.
+2. Ejecuta `ema-win10-11.exe` o `ema-win7.exe` con **clic derecho → Ejecutar como administrador**.
 3. Navega con `↑ / ↓`, `Enter`, `PgUp / PgDn` (scroll) y `Esc` para volver.
 
 ### Modo simulación (sin tocar nada del sistema)
@@ -18,6 +32,53 @@ ema-win10-11.exe --simulate-os win7   # Simula perfil Windows 7
 ema-win10-11.exe --simulate-os win11  # Simula perfil Windows 11
 ema-win10-11.exe --help               # Muestra ayuda
 ```
+
+---
+
+## Configuración de API Keys (opcional)
+
+EMA funciona completamente **sin API keys**: la optimización, apps de inicio, diagnóstico, salud SMART de discos, impresoras, reparación rápida, desinfección USB, clonador de perfil y la base offline del asistente no requieren claves ni internet.
+
+Solo necesitas configurar tus propias claves gratuitas si quieres activar:
+- **Asistente IA con Gemini** (módulo `7`): obtén tu clave gratuita en [Google AI Studio](https://aistudio.google.com/apikey).
+- **Escaneo de hashes en VirusTotal** (módulo `5`): obtén tu clave gratuita en [VirusTotal](https://www.virustotal.com/gui/my-apikey).
+
+### Opción 1: Desde dentro de EMA con `F2` (recomendada)
+
+1. **Para Gemini:** entra en **7. Asistente IA (EMA)**, presiona **`F2`**, pega tu API key y pulsa **`Enter`**. EMA la guarda automáticamente en `gemini.key` junto al `.exe`.
+2. **Para VirusTotal:** entra en **5. Explorador de Procesos (VT)**, presiona **`F2`**, pega tu API key y pulsa **`Enter`**. EMA la guarda automáticamente en `virustotal.key` junto al `.exe`.
+
+### Opción 2: Archivos `.key` junto al ejecutable (ideal para pendrive)
+
+Crea uno o ambos archivos de texto plano en la **misma carpeta donde está `ema-win10-11.exe` / `ema-win7.exe`**, pegando únicamente la clave en una sola línea (sin comillas ni espacios extra):
+
+```text
+mi-carpeta-ema/
+├── ema-win10-11.exe
+├── ema-win7.exe
+├── gemini.key          # Tu API key de Google AI Studio
+└── virustotal.key      # Tu API key de VirusTotal
+```
+
+### Opción 3: Variables de entorno (CMD o PowerShell)
+
+Si prefieres no guardar archivos en disco, define las variables antes de abrir EMA (tienen prioridad sobre los archivos `.key`):
+
+**PowerShell:**
+```powershell
+$env:GEMINI_API_KEY="tu_api_key_de_gemini"
+$env:VT_API_KEY="tu_api_key_de_virustotal"
+.\ema-win10-11.exe
+```
+
+**CMD:**
+```cmd
+set GEMINI_API_KEY=tu_api_key_de_gemini
+set VT_API_KEY=tu_api_key_de_virustotal
+ema-win10-11.exe
+```
+
+> **Orden de prioridad de EMA:** `Variable de entorno` → `Archivo .key junto al .exe` → `Clave incrustada (solo si compilas tu propio binario con .env)`.
 
 ---
 
@@ -49,8 +110,8 @@ ema-win10-11.exe --help               # Muestra ayuda
 
 ## Compilación desde código fuente
 
-1. (Opcional) Copiar [.env.example](.env.example) a `.env` (ignorado por git) y completar `GEMINI_API_KEY` y/o `VT_API_KEY` si se desea incrustarlas al compilar. También pueden configurarse en tiempo de ejecución desde la interfaz con `F2`.
-2. Compilar el paquete portátil para Windows 7, 10 y 11 en `dist/ema/`:
+1. (Opcional, solo para uso personal) Copiar [.env.example](.env.example) a `.env` (ignorado por git) si deseas incrustar tus propias claves al compilar. **Nunca** publiques binarios compilados con tus claves incrustadas.
+2. Compilar ambos ejecutables y el paquete portátil en `dist/`:
 
 ```bash
 ./scripts/build_bundle.sh
