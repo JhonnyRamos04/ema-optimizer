@@ -1,0 +1,19 @@
+# Build artifacts & compiled executables
+optimizer-tui/target/
+dist/
+
+# Secrets & local runtime state (NEVER commit API keys or local profiles)
+.env
+*.env
+!.env.example
+gemini.key
+optimizer-tui/gemini.key
+virustotal.key
+optimizer-tui/virustotal.key
+vt_cache.json
+optimizer-tui/vt_cache.json
+optimizer_audit_*.json
+optimizer_history.jsonl
+ema_undo_snapshot.json
+ema_perfil_oficina.json
+*.log
